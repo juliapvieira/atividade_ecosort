@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="prova1"/>
+        <attribute name="authors" value="Aluno"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-06-10 02:46:17 "/>
+        <attribute name="created" value="QWx1bm87RVNOMTIyRDEyMDQ4MDc7MjAyNi0wNi0xMDsiMDI6MDc6MjQgIjsyNTAz"/>
+        <attribute name="edited" value="QWx1bm87RVNOMTIyRDEyMDQ4MDc7MjAyNi0wNi0xMDsiMDI6NDY6MTcgIjsxOzI2MTY="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="peso" type="Real" array="False" size=""/>
+            <declare name="contador" type="Integer" array="False" size=""/>
+            <declare name="taxa" type="Real" array="False" size=""/>
+            <declare name="valor" type="Real" array="False" size=""/>
+            <declare name="valorfinal" type="Real" array="False" size=""/>
+            <declare name="faturamento" type="Real" array="False" size=""/>
+            <declare name="mediavalor" type="Real" array="False" size=""/>
+            <declare name="internacional" type="String" array="False" size=""/>
+            <declare name="leves" type="Integer" array="False" size=""/>
+            <declare name="padrao" type="Integer" array="False" size=""/>
+            <declare name="pesados" type="Integer" array="False" size=""/>
+            <declare name="internacionais" type="Integer" array="False" size=""/>
+            <declare name="nacionais" type="Integer" array="False" size=""/>
+            <assign variable="faturamento" expression="0"/>
+            <assign variable="mediavalor" expression="0"/>
+            <assign variable="leves" expression="0"/>
+            <assign variable="padrao" expression="0"/>
+            <assign variable="pesados" expression="0"/>
+            <assign variable="internacionais" expression="0"/>
+            <assign variable="nacionais" expression="0"/>
+            <assign variable="contador" expression="0"/>
+            <while expression="contador &lt;= 9">
+                <assign variable="contador" expression="contador + 1"/>
+                <output expression="&quot;Pacote N&#176;:&quot; &amp;contador" newline="True"/>
+                <output expression="&quot;Digite o peso do pacote&quot;" newline="True"/>
+                <input variable="peso"/>
+                <output expression="&quot;O frente &#233; internacional? (sim/n&#227;o)&quot;" newline="True"/>
+                <input variable="internacional"/>
+                <if expression="peso &lt;= 2">
+                    <then>
+                        <assign variable="valor" expression="10"/>
+                        <assign variable="leves" expression="leves + 1"/>
+                        <output expression="&quot;Peso: leve&quot;" newline="True"/>
+                        <output expression="&quot;Taxa: 10 reais&quot;" newline="True"/>
+                    </then>
+                    <else>
+                        <if expression="peso &gt;2 and peso &lt;=10">
+                            <then>
+                                <assign variable="valor" expression="20"/>
+                                <assign variable="padrao" expression="padrao + 1"/>
+                                <output expression="&quot;Peso: padr&#227;o&quot;" newline="True"/>
+                                <output expression="&quot;Taxa: 20&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <assign variable="valor" expression="30"/>
+                                <assign variable="pesados" expression="pesados + 1"/>
+                                <output expression="&quot;Peso: pesados&quot;" newline="True"/>
+                                <output expression="&quot;Taxa: 30&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+                <if expression="internacional == &quot;sim&quot;">
+                    <then>
+                        <assign variable="taxa" expression="0.20"/>
+                        <assign variable="internacionais" expression="internacionais + 1"/>
+                        <output expression="&quot;Taxa adicional de 20%&quot;" newline="True"/>
+                    </then>
+                    <else>
+                        <assign variable="taxa" expression="0"/>
+                        <assign variable="nacionais" expression="nacionais + 1"/>
+                        <output expression="&quot;Sem taxa&quot;" newline="True"/>
+                    </else>
+                </if>
+                <assign variable="valorfinal" expression="valor + (valor*taxa)"/>
+                <assign variable="faturamento" expression="faturamento + valorfinal"/>
+                <output expression="&quot;valor final do frete:&quot; &amp; valorfinal" newline="True"/>
+            </while>
+            <assign variable="mediavalor" expression="faturamento/10"/>
+            <output expression="&quot;RELATORIO FINAL&quot;" newline="True"/>
+            <output expression="&quot;Pacotes processados: 10&quot;" newline="True"/>
+            <output expression="&quot;Pacotes leves:&quot; &amp;leves" newline="True"/>
+            <output expression="&quot;Pacotes padr&#227;o:&quot; &amp;padrao" newline="True"/>
+            <output expression="&quot;Pacotes pesados:&quot; &amp;pesados" newline="True"/>
+            <output expression="&quot;Fretes internacionais:&quot; &amp;internacionais" newline="True"/>
+            <output expression="&quot;Fretes nacionais:&quot; &amp; nacionais" newline="True"/>
+            <output expression="&quot;Faturamento total:&quot; &amp;faturamento" newline="True"/>
+            <output expression="&quot;Valor medio dos pacotes:&quot; &amp;mediavalor" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
